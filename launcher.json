@@ -1,3 +1,14 @@
 {
-  "last": "1.3"
+  "versions": {
+    "gamma_v1.1": {
+      "url": "https://github.com/wassss337/TerrariaMini/releases/download/gamma_v1.1/TerrariaMini_gamma-1.1.zip"
+    },
+    "gamma_v1.0": {
+      "url": "https://github.com/wassss337/TerrariaMini/releases/download/gamma_v1.0/TerrariaMini_gamma-1.0.zip"
+    }
+  },
+  "launcher": {
+    "version": "1.0.0",
+    "file": "https://github.com/user/repo/releases/download/v1.0.0/TerrariaMiniLauncher-update.exe"
+  }
 }
