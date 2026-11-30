@@ -1,9 +1,9 @@
 {
   "versions": {
-    "gamma_v1.1": {
+    "1.1": {
       "url": "https://github.com/wassss337/TerrariaMini/releases/download/gamma_v1.1/TerrariaMini_gamma-1.1.zip"
     },
-    "gamma_v1.0": {
+    "1.0": {
       "url": "https://github.com/wassss337/TerrariaMini/releases/download/gamma_v1.0/TerrariaMini_gamma-1.0.zip"
     }
   },
