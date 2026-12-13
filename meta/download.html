@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goose Launcher — Скачать</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: #0f1115;
+        color: #e8e8e8;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    /* Фоновый градиент и «перья» */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(46,139,87,0.15), transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255,193,7,0.08), transparent 50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    header {
+        padding: 24px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #2e8b57, #7ed69b);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 4px 20px rgba(46,139,87,0.4);
+    }
+    .logo span { background: linear-gradient(135deg, #7ed69b, #ffc107); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    nav a {
+        color: #aaa;
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+    nav a:hover { color: #7ed69b; }
+
+    main {
+        flex: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 80px 24px 60px;
+        width: 100%;
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: clamp(36px, 6vw, 64px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ffffff, #7ed69b 60%, #ffc107);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+        font-size: 18px;
+        color: #a0a0a8;
+        max-width: 620px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+    }
+
+    .download-card {
+        background: rgba(30, 33, 40, 0.8);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 520px;
+        margin: 0 auto;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .download-card h2 {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+    .download-card .version {
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 24px;
+    }
+    .btn-download {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 18px 32px;
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f1115;
+        background: linear-gradient(135deg, #7ed69b, #2e8b57);
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s, box-shadow 0.15s;
+        box-shadow: 0 8px 24px rgba(46,139,87,0.35);
+    }
+    .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(46,139,87,0.5);
+    }
+    .btn-download:active { transform: translateY(0); }
+    .btn-download svg { width: 22px; height: 22px; }
+
+    .meta-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 80px;
+        text-align: left;
+    }
+    .feature {
+        background: rgba(30, 33, 40, 0.6);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 18px;
+        padding: 26px;
+        transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature:hover { border-color: rgba(126,214,155,0.4); transform: translateY(-3px); }
+    .feature .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(46,139,87,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+    .feature h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .feature p { font-size: 14px; color: #888; line-height: 1.5; }
+
+    .notice {
+        margin-top: 40px;
+        padding: 16px 20px;
+        background: rgba(255,193,7,0.08);
+        border: 1px solid rgba(255,193,7,0.2);
+        border-radius: 12px;
+        font-size: 13px;
+        color: #d4b04a;
+        max-width: 620px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.5;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        font-size: 12px;
+        color: #555;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a { color: #7ed69b; text-decoration: none; }
+
+    @media (max-width: 640px) {
+        header { padding: 16px 20px; }
+        nav { display: none; }
+        main { padding: 50px 20px 40px; }
+        .download-card { padding: 24px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🪿</div>
+        <span>Goose Launcher</span>
+    </div>
+    <nav>
+        <a href="#features">Возможности</a>
+        <a href="#download">Скачать</a>
+        <a href="https://github.com/wassss337/wassss337.github.io" target="_blank">GitHub</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Играй в Minecraft<br>как хочешь</h1>
+        <p>Лицензия и пиратка, сборки с модами, буст FPS и удобное управление контентом — всё в одном лаунчере.</p>
+    </section>
+
+    <section id="download" class="download-card">
+        <h2>Скачать Goose Launcher</h2>
+        <div class="version" id="version-label">Проверка версии...</div>
+
+        <a id="download-btn" class="btn-download" href="#" style="pointer-events:none; opacity:0.5;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="download-btn-text">Загрузка данных...</span>
+        </a>
+
+        <div class="meta-row">
+            <span>Windows 10 / 11 · x64</span>
+            <span id="size-label">—</span>
+        </div>
+    </section>
+
+    <div class="notice">
+        ⚠️ При первом запуске Windows SmartScreen может показать предупреждение — это нормально для неподписанных приложений. Нажмите «Подробнее» → «Выполнить в любом случае».
+    </div>
+
+    <section id="features" class="features">
+        <div class="feature">
+            <div class="icon">🔐</div>
+            <h3>Лицензия и офлайн</h3>
+            <p>Вход через Microsoft с сохранением сессии или быстрый офлайн-режим для игры без интернета.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📦</div>
+            <h3>Сборки и моды</h3>
+            <p>Создавайте сборки с разными версиями и загрузчиками, устанавливайте моды с Modrinth в один клик.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <h3>Буст FPS</h3>
+            <p>Отдельная настройка оптимизации для каждой сборки: Sodium, Lithium, Embeddium и другие.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🎨</div>
+            <h3>Скины</h3>
+            <p>Просмотр и смена скина прямо в лаунчере — доступно для лицензионных аккаунтов.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🧩</div>
+            <h3>Управление контентом</h3>
+            <p>Просмотр установленных модов, ресурспаков, карт и шейдеров. Добавление и удаление в пару кликов.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🔄</div>
+            <h3>Автообновление</h3>
+            <p>Лаунчер сам проверяет новые версии и предлагает обновиться без ручного скачивания.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Goose Launcher · <a href="https://github.com/wassss337/wassss337.github.io" target="_blank">GitHub</a>
+</footer>
+
+<script>
+    // Ссылка на meta-файл (тот же, что использует лаунчер)
+    const META_URL = 'https://raw.githubusercontent.com/wassss337/wassss337.github.io/refs/heads/main/meta/index.json';
+
+    async function loadLatestVersion() {
+        const btn = document.getElementById('download-btn');
+        const btnText = document.getElementById('download-btn-text');
+        const versionLabel = document.getElementById('version-label');
+
+        try {
+            const res = await fetch(META_URL);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const last = data?.launcher?.last;
+            if (!last || !last.url) throw new Error('Нет данных о версии');
+
+            versionLabel.textContent = `Версия ${last.version} · последняя`;
+            btnText.textContent = 'Скачать для Windows';
+            btn.href = last.url;
+            btn.style.pointerEvents = 'auto';
+            btn.style.opacity = '1';
+
+            // Показываем сообщение об обновлении, если есть
+            if (Array.isArray(last.message) && last.message.length) {
+                console.log('What\'s new:', last.message.join('\n'));
+            }
+        } catch (e) {
+            console.error('Meta load failed:', e);
+            versionLabel.textContent = 'Не удалось получить версию';
+            btnText.textContent = 'Скачать с GitHub';
+            // Фолбэк — страница релизов
+            btn.href = 'https://github.com/wassss337/wassss337.github.io/releases/download/v1.0.0.0/Goose.Launcher-1.0.0-x64.exe';
+            btn.style.pointerEvents = 'auto';
+            btn.style.opacity = '1';
+        }
+    }
+
+    loadLatestVersion();
+</script>
+
+</body>
+</html>
