@@ -1,3 +1,59 @@
 {
-  "meta": "v3.23.0.2"
+  "launcher": {
+    "last": {
+      "version": "1.0.1",
+      "url": "https://github.com/wassss337/wassss337.github.io/raw/main/launcher/MyMCL-1.0.1.exe",
+      "message": [
+        "Исправлена ошибка запуска Forge",
+        "Улучшена стабильность"
+      ],
+      "type": "simple"
+    }
+  },
+  "minecraft": {
+    "java": {
+      "8": "https://aka.ms/download-jdk/microsoft-jdk-8-windows-x64.zip",
+      "17": "https://aka.ms/download-jdk/microsoft-jdk-17-windows-x64.zip",
+      "21": "https://aka.ms/download-jdk/microsoft-jdk-21-windows-x64.zip",
+      "25": "https://aka.ms/download-jdk/microsoft-jdk-25-windows-x64.zip"
+    },
+    "fps": {
+      "forge": [
+        {
+          "name": "embeddium",
+          "url": "https://modrinth.com/mod/embeddium"
+        },
+        {
+          "name": "ferritecore",
+          "url": "https://modrinth.com/mod/ferrite-core"
+        },
+        {
+          "name": "modernfix",
+          "url": "https://modrinth.com/mod/modernfix"
+        },
+        {
+          "name": "entityculling",
+          "url": "https://modrinth.com/mod/entityculling"
+        }
+      ],
+      "fabric": [
+        {
+          "name": "sodium",
+          "url": "https://modrinth.com/mod/sodium"
+        },
+        {
+          "name": "lithium",
+          "url": "https://modrinth.com/mod/lithium"
+        },
+        {
+          "name": "ferritecore",
+          "url": "https://modrinth.com/mod/ferrite-core"
+        },
+        {
+          "name": "krypton",
+          "url": "https://modrinth.com/mod/krypton"
+        }
+      ]
+    }
+  }
 }
